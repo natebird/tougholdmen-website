@@ -1,0 +1,26 @@
+# tougholdmen.com on Cloudflare Workers (static assets only: no Worker code runs).
+# Workers Builds runs, from the repository root:
+#   build command:   (none: site/ is published as is)
+#   deploy command:  npx wrangler@4 deploy                 (main)
+#   preview command: npx wrangler@4 versions upload        (every other branch: a preview URL)
+#
+# There's no `routes` key on purpose: the custom domain tougholdmen.com is added in the
+# dashboard (Settings > Domains & Routes) on the day of the switch, and stays there.
+# www.tougholdmen.com is not a domain of this Worker: a zone Redirect Rule sends it to
+# tougholdmen.com, as GitHub Pages did. With routes in this file, each deploy would
+# overwrite the dashboard's.
+name = "tougholdmen-com"
+compatibility_date = "2026-12-01"
+# tougholdmen-com.<account>.workers.dev, for testing before the switch. Turn it off after.
+workers_dev = true
+preview_urls = true
+
+[assets]
+directory = "site"
+# /join/ serves join/index.html and /join answers 307 to /join/, as GitHub Pages did.
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# No request logs: the privacy policy promises cookieless, minimal analytics.
+[observability]
+enabled = false

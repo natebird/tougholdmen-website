@@ -1,0 +1,14 @@
+# Response headers for tougholdmen.com on Cloudflare (Workers static assets). Cloudflare
+# reads this file and doesn't serve it. HTML, CSS and JS keep Cloudflare's default (always
+# revalidated) because pages link /assets/css/site.css with no version in the URL.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Fonts rarely change; give a changed font a new file name rather than wait out the month.
+/assets/fonts/*
+  Cache-Control: public, max-age=2592000
+/assets/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/assets/logo/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
